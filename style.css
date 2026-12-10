@@ -1,33 +1,258 @@
-@import url('https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* Style général, commun aux quatre pages */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: "Prompt", sans-serif;
-     margin: 0;
-    padding: 0;
-    min-height: 100%;
-    background-color: #5f6b80;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #100d1c;
     background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
     background-attachment: fixed;
-    color: whitesmoke;
-    padding: 20px;
-
-}
-nav {
+    color: #ffffff;
+    line-height: 1.6;
+    min-height: 100vh;
     display: flex;
-    justify-content: flex-start;
-    gap: 30px;
+    flex-direction: column;
 }
+
+header, {
+    background-color: #100d1c;
+    padding: 20px;
+    text-align: center;
+}
+
+.nom {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 a {
+    color: #b9a2ff;
+}
+
+nav a {
+    display: block;
+    color: #ffffff;
+    padding: 6px 12px;
     text-decoration: none;
-    color: whitesmoke;
-    
 }
-.nom{
-    color: rgba(255, 255, 255, .7);
-    padding-top: .3125rem;
-    padding-bottom: .3125rem;
+
+nav a.actif, nav a:hover {
+    color: #b9a2ff;
+    text-decoration: underline;
 }
-@media screen {
-    
+
+a:focus, button:focus, input:focus, select:focus, textarea:focus {
+    outline: 3px solid #b9a2ff;
+    outline-offset: 3px;
+}
+
+main {
+    width: 92%;
+    max-width: 1050px;
+    margin: 35px auto;
+    flex: 1;
+}
+
+h1 {
+    font-size: 34px;
+    line-height: 1.2;
+    margin: 10px 0 20px;
+}
+
+h2 {
+    font-size: 23px;
+    margin-top: 0;
+}
+
+h3 {
+    color: #b9a2ff;
+    margin-bottom: 5px;
+}
+
+.surtitre, .formation {
+    color: #b9a2ff;
+    font-weight: bold;
+}
+
+.accueil, .panneau, .carte {
+    background-color: #211b39;
+    border: 1px solid #b9a2ff;
+    border-radius: 12px;
+}
+
+.accueil {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+}
+
+.panneau {
+    padding: 24px;
+    margin-top: 24px;
+}
+
+.bouton, button {
+    display: inline-block;
+    background-color: #b9a2ff;
+    color: #100d1c;
+    border: 1px solid #b9a2ff;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bouton:hover, button:hover {
+    background-color: #ffffff;
+}
+
+/* Les cartes s'affichent d'abord sur une seule colonne. */
+.cartes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.carte {
+    overflow: hidden;
+}
+
+.carte img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.contenu {
+    padding: 20px;
+}
+
+.contenu h2 {
+    margin-bottom: 8px;
+}
+
+audio {
+    width: 100%;
+    max-width: 450px;
+}
+
+/* Tableau du CV */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+caption {
+    text-align: left;
+    margin-bottom: 12px;
+}
+
+th, td {
+    border: 1px solid #b9a2ff;
+    padding: 10px;
+    text-align: left;
+}
+
+thead {
+    background-color: #100d1c;
+}
+
+/* Formulaire de contact */
+form {
+    max-width: 650px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 5px;
+}
+
+input[type="text"], input[type="email"], select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #b9a2ff;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #100d1c;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.consentement {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.consentement label {
+    margin: 0;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Sur ordinateur : le menu devient horizontal et les cartes passent en deux colonnes. */
+@media (min-width: 769px) {
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 5%;
+    }
+
+    nav ul {
+        flex-direction: row;
+        margin: 0;
+    }
+
+    .accueil {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 40px;
+    }
+
+    .avatar {
+        width: 180px;
+        height: 180px;
+    }
+
+    .cartes {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .carte {
+        width: 48%;
+    }
 }
